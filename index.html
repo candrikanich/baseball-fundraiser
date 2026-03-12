@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Raffle — Cleveland Nighthawks 16U</title>
+  <meta property="og:title" content="Win This! OSU Signed Memorabilia — Nighthawks Raffle" />
+  <meta property="og:description" content="$10 a ticket. Gee Scott Jr. signed jersey + autographed photos. Drawing March 29." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --scarlet: #BB0000;
+      --scarlet-bright: #E8000A;
+      --scarlet-glow: rgba(187, 0, 0, 0.35);
+      --gold: #C5A028;
+      --gold-light: #F0C93A;
+      --ink: #080808;
+      --surface: #111111;
+      --panel: #1A1A1A;
+      --border: #2A2A2A;
+      --text: #F0EDE8;
+      --muted: #888880;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--ink);
+      color: var(--text);
+      font-family: 'Barlow', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE GRAIN ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0.6;
+    }
+
+    /* ── HEADER BAND ── */
+    .header-band {
+      background: var(--scarlet);
+      text-align: center;
+      padding: 10px 16px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #fff;
+    }
+
+    .header-band span {
+      opacity: 0.7;
+      margin: 0 12px;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      padding: 60px 24px 40px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -120px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, var(--scarlet-glow) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3.5rem, 14vw, 7rem);
+      line-height: 0.9;
+      letter-spacing: 0.02em;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .hero-title em {
+      font-style: normal;
+      color: var(--scarlet-bright);
+    }
+
+    .hero-sub {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(1rem, 3.5vw, 1.4rem);
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 40px;
+    }
+
+    /* ── ITEM CARD ── */
+    .item-card {
+      max-width: 520px;
+      margin: 0 auto 40px;
+      position: relative;
+    }
+
+    .item-card-inner {
+      position: relative;
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .item-card-inner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        transparent 45%,
+        rgba(8,8,8,0.7) 75%,
+        rgba(8,8,8,0.95) 100%
+      );
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .item-card img {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+      aspect-ratio: 4/3;
+      filter: saturate(1.15) contrast(1.05);
+    }
+
+    .item-badge {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: var(--scarlet);
+      color: #fff;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 2px;
+      z-index: 2;
+    }
+
+    .item-label {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 2;
+      padding: 20px 20px 18px;
+    }
+
+    .item-label h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(1.6rem, 5vw, 2.2rem);
+      line-height: 1;
+      letter-spacing: 0.03em;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .item-label p {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.55);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* ── CONTENTS LIST ── */
+    .contents {
+      max-width: 520px;
+      margin: 0 auto 44px;
+      padding: 0 24px;
+    }
+
+    .contents h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+
+    .contents ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .contents li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--text);
+    }
+
+    .contents li::before {
+      content: '';
+      display: block;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--scarlet);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='white' d='M6.5 11.5L3 8l1.4-1.4 2.1 2.1 4.6-4.6L12.5 5.5z'/%3E%3C/svg%3E");
+      background-size: 14px;
+      background-repeat: no-repeat;
+      background-position: center;
+      flex-shrink: 0;
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      max-width: 520px;
+      margin: 0 auto 44px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--border), transparent);
+    }
+
+    /* ── TICKET SECTION ── */
+    .ticket-section {
+      max-width: 520px;
+      margin: 0 auto 44px;
+      padding: 0 24px;
+      text-align: center;
+    }
+
+    .price-display {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+
+    .price-dollar {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .price-amount {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 5.5rem;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .price-per {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      align-self: center;
+    }
+
+    .ticket-rules {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 32px;
+    }
+
+    .rule-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .rule-dot {
+      width: 5px;
+      height: 5px;
+      background: var(--scarlet);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* ── CTA BUTTON ── */
+    .cta-wrap {
+      position: relative;
+      display: inline-block;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--scarlet);
+      color: #fff;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: 0.1em;
+      padding: 18px 40px;
+      border-radius: 3px;
+      text-decoration: none;
+      position: relative;
+      transition: background 0.15s, transform 0.1s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .cta-btn:hover {
+      background: var(--scarlet-bright);
+      transform: translateY(-2px);
+    }
+
+    .cta-btn:active {
+      transform: translateY(0);
+    }
+
+    .cta-btn svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+
+    .venmo-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+
+    .venmo-handle {
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    /* ── COUNTDOWN ── */
+    .countdown-section {
+      max-width: 520px;
+      margin: 0 auto 44px;
+      padding: 0 24px;
+      text-align: center;
+    }
+
+    .countdown-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .countdown-grid {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .countdown-unit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .countdown-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 10vw, 4rem);
+      line-height: 1;
+      color: var(--text);
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      min-width: 72px;
+      padding: 8px 10px;
+      text-align: center;
+    }
+
+    .countdown-sep {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.5rem;
+      color: var(--scarlet);
+      align-self: flex-start;
+      padding-top: 8px;
+      line-height: 1.6;
+    }
+
+    .countdown-unit-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ── HOW TO ENTER ── */
+    .how-section {
+      max-width: 520px;
+      margin: 0 auto 44px;
+      padding: 24px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+    }
+
+    .how-section h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 18px;
+    }
+
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .step {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .step-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      color: var(--scarlet);
+      line-height: 1;
+      min-width: 28px;
+      flex-shrink: 0;
+    }
+
+    .step-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .step-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .step-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    /* ── EVENT FOOTER ── */
+    .event-footer {
+      max-width: 520px;
+      margin: 0 auto 60px;
+      padding: 0 24px;
+      text-align: center;
+    }
+
+    .event-footer-inner {
+      border-top: 1px solid var(--border);
+      padding-top: 28px;
+    }
+
+    .event-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .event-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(1.6rem, 6vw, 2.4rem);
+      color: var(--text);
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+
+    .event-details {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      line-height: 1.7;
+    }
+
+    .event-details a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    .nighthawks-tag {
+      display: inline-block;
+      margin-top: 16px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--scarlet);
+    }
+
+    /* ── STAGGER ANIMATION ── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 0.6s ease forwards;
+    }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .d1 { animation-delay: 0.1s; }
+    .d2 { animation-delay: 0.2s; }
+    .d3 { animation-delay: 0.3s; }
+    .d4 { animation-delay: 0.4s; }
+    .d5 { animation-delay: 0.5s; }
+    .d6 { animation-delay: 0.6s; }
+    .d7 { animation-delay: 0.7s; }
+  </style>
+</head>
+<body>
+
+  <div class="header-band">
+    Cleveland Nighthawks 16U
+    <span>✦</span>
+    Baseball Baskets &amp; Brunch
+    <span>✦</span>
+    March 29
+  </div>
+
+  <section class="hero">
+    <p class="eyebrow fade-up d1">Raffle Prize</p>
+    <h1 class="hero-title fade-up d2">Ohio<br/><em>State</em><br/>Pack</h1>
+    <p class="hero-sub fade-up d3">Signed Memorabilia — Buckeyes Collector's Set</p>
+  </section>
+
+  <div class="item-card fade-up d3">
+    <div class="item-card-inner">
+      <img src="./raffle-item.jpg" alt="Ohio State signed jersey and autographed photos" />
+      <div class="item-badge">Autographed</div>
+      <div class="item-label">
+        <h2>Gee Scott Jr. #88 Signed Jersey</h2>
+        <p>+ Autographed 8×10 Photos Included</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="contents fade-up d4">
+    <h3>What's Included</h3>
+    <ul>
+      <li>Gee Scott Jr. #88 Ohio State Signed Jersey</li>
+      <li>Nick Vannett Signed 8×10 Photo</li>
+      <li>2 Additional Signed 8×10 Photos</li>
+    </ul>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="ticket-section fade-up d4">
+    <div class="price-display">
+      <span class="price-dollar">$</span>
+      <span class="price-amount">10</span>
+      <span class="price-per">per ticket</span>
+    </div>
+    <div class="ticket-rules">
+      <div class="rule-item"><span class="rule-dot"></span>No purchase limit — more tickets = better odds</div>
+      <div class="rule-item"><span class="rule-dot"></span>Winner does not need to be present</div>
+      <div class="rule-item"><span class="rule-dot"></span>Drawing held March 29</div>
+    </div>
+    <a class="cta-btn" href="https://venmo.com/u/VENMO_HANDLE" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M5.5 3h13A2.5 2.5 0 0 1 21 5.5v13A2.5 2.5 0 0 1 18.5 21h-13A2.5 2.5 0 0 1 3 18.5v-13A2.5 2.5 0 0 1 5.5 3zm8.55 3.14c.37.6.52 1.22.52 2.02 0 2.52-2.15 5.8-3.9 8.1H6.8L5.5 6.77l3.08-.3.68 5.42c.63-1.06 1.41-2.73 1.41-3.87 0-.63-.11-1.06-.28-1.42l2.66-.46z"/></svg>
+      Buy Tickets on Venmo
+    </a>
+    <p class="venmo-label">Send to <span class="venmo-handle">@VENMO_HANDLE</span> · Add note: "Raffle"</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="countdown-section fade-up d5">
+    <p class="countdown-label">Drawing in</p>
+    <div class="countdown-grid">
+      <div class="countdown-unit">
+        <span class="countdown-num" id="cd-days">--</span>
+        <span class="countdown-unit-label">Days</span>
+      </div>
+      <span class="countdown-sep">:</span>
+      <div class="countdown-unit">
+        <span class="countdown-num" id="cd-hours">--</span>
+        <span class="countdown-unit-label">Hours</span>
+      </div>
+      <span class="countdown-sep">:</span>
+      <div class="countdown-unit">
+        <span class="countdown-num" id="cd-mins">--</span>
+        <span class="countdown-unit-label">Mins</span>
+      </div>
+      <span class="countdown-sep">:</span>
+      <div class="countdown-unit">
+        <span class="countdown-num" id="cd-secs">--</span>
+        <span class="countdown-unit-label">Secs</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="how-section fade-up d5" style="margin-left: 24px; margin-right: 24px; max-width: 472px; margin-left: auto; margin-right: auto;">
+    <h3>How to Enter</h3>
+    <div class="steps">
+      <div class="step">
+        <span class="step-num">1</span>
+        <div class="step-text">
+          <span class="step-title">Send via Venmo</span>
+          <span class="step-desc">Pay $10 per ticket to <strong style="color:var(--text)">@VENMO_HANDLE</strong></span>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-num">2</span>
+        <div class="step-text">
+          <span class="step-title">Add a note</span>
+          <span class="step-desc">Include "Raffle" + your name in the Venmo note so we can reach you</span>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-num">3</span>
+        <div class="step-text">
+          <span class="step-title">You're entered</span>
+          <span class="step-desc">Winner drawn at Baseball Baskets &amp; Brunch on March 29. No need to attend!</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="event-footer fade-up d6">
+    <div class="event-footer-inner">
+      <p class="event-label">The Event</p>
+      <p class="event-name">Baseball Baskets &amp; Brunch</p>
+      <p class="event-details">
+        Sunday, March 29 · 11AM–2PM<br/>
+        Rookies Bar &amp; Grill<br/>
+        6913 W 130th St, Parma Heights<br/>
+        <a href="https://maps.apple.com/?q=6913+W+130th+St+Parma+Heights+OH" target="_blank" rel="noopener">Get Directions ↗</a>
+      </p>
+      <span class="nighthawks-tag">Cleveland Nighthawks 16U</span>
+    </div>
+  </div>
+
+  <script>
+    // Countdown to March 29, 2026 at 11AM ET
+    const target = new Date('2026-03-29T11:00:00-04:00');
+
+    function pad(n) { return String(n).padStart(2, '0'); }
+
+    function tick() {
+      const now = new Date();
+      const diff = target - now;
+
+      if (diff <= 0) {
+        document.getElementById('cd-days').textContent = '00';
+        document.getElementById('cd-hours').textContent = '00';
+        document.getElementById('cd-mins').textContent = '00';
+        document.getElementById('cd-secs').textContent = '00';
+        return;
+      }
+
+      const days  = Math.floor(diff / 86400000);
+      const hours = Math.floor((diff % 86400000) / 3600000);
+      const mins  = Math.floor((diff % 3600000) / 60000);
+      const secs  = Math.floor((diff % 60000) / 1000);
+
+      document.getElementById('cd-days').textContent  = pad(days);
+      document.getElementById('cd-hours').textContent = pad(hours);
+      document.getElementById('cd-mins').textContent  = pad(mins);
+      document.getElementById('cd-secs').textContent  = pad(secs);
+    }
+
+    tick();
+    setInterval(tick, 1000);
+  </script>
+
+</body>
+</html>
