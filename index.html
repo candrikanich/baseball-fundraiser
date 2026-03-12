@@ -6,8 +6,7 @@
   <title>Raffle — Cleveland Nighthawks 16U</title>
   <meta property="og:title" content="Win This! OSU Signed Memorabilia — Nighthawks Raffle" />
   <meta property="og:description" content="$10 a ticket. Gee Scott Jr. signed jersey + autographed photos. Drawing March 29." />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@400;500&display=swap" rel="stylesheet" />
 
@@ -556,43 +555,6 @@
       color: var(--scarlet);
     }
 
-    /* ── QR CODE ── */
-    .qr-section {
-      max-width: 520px;
-      margin: 0 auto 44px;
-      padding: 24px;
-      text-align: center;
-    }
-
-    .qr-section h3 {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-weight: 700;
-      font-size: 0.7rem;
-      letter-spacing: 0.25em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 16px;
-    }
-
-    #qrcode {
-      display: inline-block;
-      padding: 16px;
-      background: #fff;
-      border-radius: 4px;
-    }
-
-    #qrcode img, #qrcode canvas {
-      display: block;
-    }
-
-    .qr-url {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 0.8rem;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      margin-top: 12px;
-    }
-
     /* ── STAGGER ANIMATION ── */
     .fade-up {
       opacity: 0;
@@ -723,14 +685,6 @@
     </div>
   </div>
 
-  <div class="qr-section fade-up d6">
-    <h3>Scan to Share</h3>
-    <div id="qrcode"></div>
-    <p class="qr-url">baseball-fundraiser-yqli.vercel.app</p>
-  </div>
-
-  <div class="divider"></div>
-
   <div class="event-footer fade-up d6">
     <div class="event-footer-inner">
       <p class="event-label">The Event</p>
@@ -777,15 +731,6 @@
     tick();
     setInterval(tick, 1000);
 
-    // QR Code
-    new QRCode(document.getElementById('qrcode'), {
-      text: 'https://baseball-fundraiser-yqli.vercel.app',
-      width: 180,
-      height: 180,
-      colorDark: '#000000',
-      colorLight: '#ffffff',
-      correctLevel: QRCode.CorrectLevel.H
-    });
   </script>
 
 </body>
